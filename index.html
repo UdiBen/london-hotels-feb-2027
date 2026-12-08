@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מלונות לונדון ינואר 2027</title>
+<meta name="claude:search" content="A shortlist of ten central London hotels for a four-night January stay, with two double rooms each. Numbered red pins sit on a drawn map of central London with the Thames, parks and landmarks, beside cards that give the total price, Booking and Tripadvisor scores, score bars, pros and cons, nearest tube and booking links. Viewers sort by score, price or distance and click a pin or a dot on the price-versus-score chart to jump to a hotel. A travel comparison page in Hebrew, like a trip planner or hotel shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel brief for four friends: calm, exact, easy to compare
+   IDEA a station wayfinding sheet: numbered stops on a clean city map, each with its own card
+   PICTURE drawn map of central London (Thames, bridges, parks, main streets) with ten numbered red pins
+   COLOUR white ground, deep line-blue header band, signal red pins, river blue, park green
+   TYPE Rubik 700 display + Rubik 400 text
+   LAYOUT laptop: blue band, then cards on the right and a sticky map + price chart on the left; phone: band, map, chart, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1122);--ink:light-dark(#121a33,#e8ecf6);--mut:light-dark(#596277,#9ca5ba);--line:light-dark(#e1e4eb,#252d46);--soft:light-dark(#f1f4f9,#141b30);--blue:light-dark(#0d2c9e,#a3b3ff);--band:light-dark(#0d2c9e,#0a185a);--red:light-dark(#d4231b,#ff5446);--ok:light-dark(#0c6b39,#6fd39b);--land:light-dark(#efede6,#141b2f);--road:light-dark(#ffffff,#222b46);--water:light-dark(#a6d2ea,#1b3d63);--rivink:light-dark(#2a6a92,#8cc3ea);--park:light-dark(#c3e0ae,#1b3a2b);--parkink:light-dark(#3b6a28,#8fc79c);--lm:light-dark(#2b3247,#cdd3e1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.sub{margin:0;max-width:68ch;color:#dbe2ff;font-size:17px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:22px}
+.pick{font:inherit;color:#fff;text-align:right;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 14px;min-height:44px}
+.pick:hover{background:rgba(255,255,255,.17)}
+.pick:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pick .n{grid-row:1/4}
+.pick .k{font-size:14px;color:#c9d3ff}
+.pick b{font-size:17px;font-weight:500}
+.pick .x{font-size:14px;color:#e6ebff}
+.n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;border:2px solid #fff;flex:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.side{position:sticky;top:12px;display:grid;gap:10px}
+.mapbox{position:relative;height:clamp(320px,50vh,520px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--land)}
+.mapbox svg,.fig svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 20px));background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:4px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;direction:ltr}
+.tag.below{transform:translate(-50%,20px)}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);align-items:center}
+.mapfoot span{display:inline-flex;align-items:center;gap:6px}
+.lg-pin{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+.lg-z{width:10px;height:10px;background:var(--ink);transform:rotate(45deg);display:inline-block}
+.figt{margin:10px 0 0;font-size:17px;line-height:1.3;font-weight:700}
+.figs{margin:0;color:var(--mut);font-size:13px}
+.fig{position:relative;height:220px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:15px;color:var(--mut)}
+.tools button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools button:focus-visible,.links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.list{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.card.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.ch h3{margin:0;font-size:20px;line-height:1.2}
+.area{margin:3px 0 0;color:var(--mut);font-size:14px}
+.price{text-align:left}
+.price b{display:block;font-size:22px;line-height:1.1;white-space:nowrap}
+.price small{display:block;color:var(--mut);font-size:13px;white-space:nowrap}
+.price .flag{color:var(--red);font-weight:500}
+.price .flag.ok{color:var(--ok)}
+.room{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.scores{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sc{display:flex;align-items:baseline;gap:6px;background:var(--soft);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--mut)}
+.sc b{font-size:19px;color:var(--ink)}
+.sc .nm{color:var(--ink);font-weight:500}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin-bottom:14px}
+.sb{display:grid;grid-template-columns:6.2em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.sb i{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.sb i::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--w);background:var(--blue);border-radius:3px}
+.sb .v{color:var(--ink);font-weight:500;text-align:left}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc h4{margin:0 0 4px;font-size:14px}
+.pc ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;line-height:1.45}
+.pc li{position:relative;padding-right:16px}
+.pc li::before{content:"";position:absolute;right:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.pc .con li::before{background:var(--red);border-radius:1px}
+.meta{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:500}
+.links a.pri{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.notes{border-top:1px solid var(--line);background:var(--soft)}
+.notes .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px}
+.notes h2{font-size:20px;line-height:1.2;margin:0 0 8px}
+.notes p,.notes li{font-size:15px;color:var(--ink)}
+.notes p{margin:0 0 8px}
+.notes ul{margin:0;padding-right:18px}
+.m-land{fill:var(--land)}
+.m-park{fill:var(--park)}
+.m-road{fill:none;stroke:var(--road);stroke-linecap:round;stroke-linejoin:round}
+.m-river{fill:none;stroke:var(--water);stroke-linecap:round;stroke-linejoin:round}
+.m-br{stroke:var(--road)}
+.m-lm{fill:var(--lm)}
+svg text{font-family:Rubik,Arial,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.t-lm{font-size:13px;font-weight:500;fill:var(--lm)}
+.t-area{font-size:13px;fill:var(--mut)}
+.t-park{font-size:13px;fill:var(--parkink)}
+.t-riv{font-size:13px;fill:var(--rivink);stroke:var(--water)}
+.t-zed{font-size:13px;font-weight:700;fill:var(--ink)}
+.zed{fill:var(--ink);stroke:var(--land);stroke-width:2}
+.pin{cursor:pointer}
+.pin circle{fill:var(--red);stroke:#fff;stroke-width:2.5}
+.pin text{fill:#fff;font-weight:700;font-size:13px;stroke:none;text-anchor:middle;dominant-baseline:central}
+.pin.on circle{stroke:var(--ink);stroke-width:3.5}
+.pin:focus{outline:none}
+.pin:focus-visible circle{stroke:var(--blue);stroke-width:4}
+.dim .pin:not(.on){opacity:.55}
+.sbar{stroke:var(--ink);stroke-width:2}
+.t-sbar{font-size:13px;fill:var(--ink)}
+.fig text{stroke:var(--bg)}
+.s-band{fill:var(--soft)}
+.s-grid{stroke:var(--line)}
+.s-ax{font-size:13px;fill:var(--mut)}
+.s-pt{cursor:pointer}
+.s-pt circle{fill:var(--red);stroke:var(--bg);stroke-width:2}
+.s-pt text{fill:#fff;font-size:13px;font-weight:700;stroke:none;text-anchor:middle;dominant-baseline:central}
+.s-pt.on circle{stroke:var(--ink);stroke-width:3}
+@media(max-height:760px){.side{position:static}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.mapbox{height:min(72vw,460px);min-height:300px}}
+@media(max-width:600px){.ch{grid-template-columns:auto minmax(0,1fr)}.price{grid-column:1/-1;text-align:right;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.pc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.subs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tools,.mapfoot span:last-child{display:none}.side{position:static}.card,.fig,.mapbox,.notes .wrap>div{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>מלון ללונדון, <span dir="ltr">3–7</span> בינואר</h1>
+    <p class="sub">עשרה מלונות במרכז לונדון שיש בהם שני חדרים זוגיים פנויים לארבעת הלילות, מיום א׳ 3.1 עד יום ה׳ 7.1. כולם מקבלים 8.3 ומעלה ב-Booking ולפחות 4.3 מתוך 5 ב-Tripadvisor. המחיר בכל כרטיס הוא לשני החדרים יחד, כולל מיסים, כפי שהופיע ב-Booking ב-8 בדצמבר 2026.</p>
+    <div class="picks" id="picks"></div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap grid">
+    <section aria-label="המלונות">
+      <div class="tools" role="group" aria-label="סידור הרשימה">
+        <span>סידור לפי</span>
+        <button type="button" data-o="score" aria-pressed="true">ציון</button>
+        <button type="button" data-o="price" aria-pressed="false">מחיר</button>
+        <button type="button" data-o="walk" aria-pressed="false">קרבה לקובנט גארדן</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+    <aside class="side" aria-label="מפה והשוואה">
+      <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="מפה של מרכז לונדון עם עשרת המלונות"></svg><div class="tag" id="tag" hidden></div></div>
+      <div class="mapfoot"><span><i class="lg-pin"></i>מלון ברשימה</span><span><i class="lg-z"></i>Zedwell, שבו היינו בשנה שעברה</span><span>לחיצה על מספר מדגישה את המלון</span></div>
+      <h2 class="figt">London Bridge Hotel הכי מדורג, citizenM Bankside הכי משתלם</h2>
+      <p class="figs">כל נקודה היא מלון: ימינה יקר יותר, למעלה ציון Booking גבוה יותר. הרקע המוצלל הוא עד $1,600.</p>
+      <div class="fig" id="scbox"><svg id="sc" role="img" aria-label="מחיר מול ציון לכל מלון"></svg></div>
+    </aside>
+  </div>
+</main>
+<section class="band notes">
+  <div class="wrap">
+    <div>
+      <h2>איך בדקנו</h2>
+      <p>חיפוש ב-Booking.com ל-3 עד 7 בינואר 2027, ארבעה מבוגרים בשני חדרים, מלונות בלבד, עד 3 ק״מ ממרכז העיר, ציון 8 ומעלה. כל מלון נבדק בנפרד גם ב-Tripadvisor; הציון ומספר הביקורות שם הם בקירוב.</p>
+      <p>המחירים משתנים ותלויים בתעריף (עם ביטול חינם או בלי). הקישור ל-Booking בכל כרטיס כבר כולל את התאריכים ואת שני החדרים.</p>
+      <p>המפה מצוירת לפי הקואורדינטות של כל מלון. זמן ההליכה לקובנט גארדן מחושב מקו אווירי, ולכן הוא הערכה.</p>
+    </div>
+    <div>
+      <h2>מה ירד מהרשימה ולמה</h2>
+      <ul>
+        <li><bdi>Moxy Piccadilly Circus</bdi>: מיקום מעולה, אבל 2.8 מתוך 5 ב-Tripadvisor וחדרים בלי חלון.</li>
+        <li><bdi>Montcalm Mayfair Townhouse</bdi>: 8.5 ב-Booking מ-281 ביקורות בלבד, ו-3.3 ב-Tripadvisor.</li>
+        <li><bdi>Guild Hotel Fitzrovia</bdi>: 8.6 ב-Booking, אבל 3.9 ב-Tripadvisor עם ביקורות מעורבות.</li>
+        <li><bdi>The Clermont Charing Cross</bdi> ו-<bdi>Sea Containers</bdi>: מעולים, אבל כ-$2,250 וכ-$2,870 לשני חדרים.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>לשם השוואה: Zedwell</h2>
+      <p><bdi>Zedwell Piccadilly Circus</bdi> מקבל 7.6 ב-Booking מכ-36,800 ביקורות. כל המלונות כאן מדורגים גבוה ממנו. הוא מסומן במפה כנקודת ייחוס.</p>
+      <p>שני מלונות Z ושני מלונות citizenM כאן הם בסגנון דומה: חדרים קטנים ומתוכננים היטב. האחרים מלונות רגילים עם חדרים גדולים יותר.</p>
+    </div>
+  </div>
+</section>
+<script>
+{
+const BUDGET=1600, CG=[51.5117,-0.1240];
+const KX=Math.cos(51.508*Math.PI/180)*111320, KY=110570;
+const SUBL=['מיקום','ניקיון','צוות','תמורה למחיר'];
+const D=[
+{id:1,name:'London Bridge Hotel',area:'לונדון ברידג׳, סאות׳וורק',addr:'8-18 London Bridge St, SE1 9SG',ll:[51.50525,-0.08815],price:1531,room:'1× Standard Double + 1× Superior King',note:'אם נשארו שני Standard: כ-$1,372',bk:9.1,bkn:4245,ta:4.5,tan:'3,400',s:[9.7,9.4,9.5,8.7],
+ pros:['הציון הגבוה ברשימה','צמוד לתחנת לונדון ברידג׳ ולשוק בורו, הליכה לטאואר ברידג׳ ולשארד','חדרים מטופחים ושקטים, מצעים ומגבות איכותיים','צוות וקונסיירז׳ שמקבלים שבחים קבועים'],
+ cons:['בחלק מהחדרים שפונים לרחוב שומעים רכבות','הבר יקר, וחלק מהחדרים קטנים'],
+ tube:'London Bridge (Jubilee, Northern) בדקה הליכה, ומשם Thameslink לגטוויק וללוטון',slug:'londonbridgehotel',tad:'g186338-d192044-Reviews-London_Bridge_Hotel'},
+{id:2,name:'H10 London Waterloo',area:'ווטרלו',addr:'284-302 Waterloo Rd, SE1 8RQ',ll:[51.49892,-0.10622],price:1570,room:'2× Classic Superior',note:'מיטה זוגית או שתי מיטות',bk:8.8,bkn:2704,ta:4.4,tan:'4,800',s:[8.9,9.2,9.2,8.5],
+ pros:['בר על הגג עם נוף פתוח על העיר','חדרים מוארים עם חלונות גדולים, נקיים מאוד','ארוחת בוקר שמקבלת שבחים','סופרמרקט ובתי קפה ממש ליד'],
+ cons:['קצת מחוץ ללב העניינים: ציון המיקום הנמוך ברשימה','יש שמצאו את החדרים קטנים ביחס למחיר'],
+ tube:'Lambeth North (Bakerloo) כ-3 דק׳, Waterloo כ-10 דק׳',slug:'h10-london-waterloo',tad:'g186338-d1719249-Reviews-H10_London_Waterloo'},
+{id:3,name:'citizenM London Victoria Station',area:'ויקטוריה',addr:'292 Vauxhall Bridge Rd, SW1V 1AE',ll:[51.495243,-0.141533],price:1570,room:'2× King Room',bk:8.7,bkn:5570,ta:4.4,tan:'690',s:[9.4,9.1,9.4,8.3],
+ pros:['צוות חם במיוחד','צמוד לתחנת ויקטוריה, כולל Gatwick Express','תיאטרון אפולו ויקטוריה ממול, הליכה לארמון בקינגהאם','לובי גדול ונעים לבוקר ולערב'],
+ cons:['חדרים קטנים בסגנון citizenM, מקלחת בתא זכוכית בתוך החדר','אזור של תחנה גדולה, פחות ציורי'],
+ tube:'Victoria (Victoria, District, Circle) כ-3 דק׳',slug:'citizenm-london-victoria-station',tad:'g186338-d24140654-Reviews-CitizenM_London_Victoria_Station'},
+{id:4,name:'The Mad Hatter Hotel',area:'סאות׳וורק, ליד הסאות׳בנק',addr:'3-7 Stamford St, SE1 9NY',ll:[51.507096,-0.1049],price:1656,room:'2× Double or Twin',bk:8.7,bkn:1470,ta:4.3,tan:'1,730',s:[9.4,8.9,9.6,8.5],
+ pros:['ציון הצוות הגבוה ברשימה (9.6)','פאב Fuller’s בקומת הקרקע, אוכל שמקבל שבחים','עיצוב בהשראת עליסה בארץ הפלאות','כמה דקות לטייט מודרן ולטיילת הסאות׳בנק'],
+ cons:['בניין ותיק, חדרים בסגנון קלאסי','אורחים מציינים ארוחת בוקר כלולה; כדאי לוודא בתעריף'],
+ tube:'Southwark (Jubilee) כ-5 דק׳, Blackfriars עם Thameslink לגטוויק וללוטון',slug:'madhatterhotel',tad:'g186338-d209152-Reviews-The_Mad_Hatter_Hotel'},
+{id:5,name:'citizenM London Bankside',area:'בנקסייד',addr:'20 Lavington St, SE1 0NZ',ll:[51.505243,-0.098201],price:1198,room:'2× King Room',bk:8.6,bkn:3755,ta:4.5,tan:'5,150',s:[9.2,9.1,9.2,8.3],
+ pros:['הכי משתלם: 8.6 במחיר שני הכי נמוך ברשימה','מלון עיצובי עם לובי תוסס','5 דק׳ לטייט מודרן, גשר המילניום לסנט פול, שוק בורו קרוב','מיטות King'],
+ cons:['חדרים קטנים, מקלחת בתא זכוכית בתוך החדר','בביקורות השליליות: תחזוקת חדרים ותמורה למחיר'],
+ tube:'Southwark (Jubilee) כ-6 דק׳, London Bridge כ-12 דק׳',slug:'citizenm-london-bankside',tad:'g186338-d3199601-Reviews-CitizenM_London_Bankside'},
+{id:6,name:'Club Quarters Hotel St Paul’s',area:'הסיטי, ליד קתדרלת סנט פול',addr:'24 Ludgate Hill, EC4M 7DR',ll:[51.513872,-0.101371],price:1370,room:'2× Club Room',bk:8.6,bkn:5954,ta:4.6,tan:'740',s:[9.6,8.9,9.1,8.2],
+ pros:['ציון Tripadvisor הגבוה ברשימה (4.6)','ממש ליד קתדרלת סנט פול, נוף יפה מחלק מהחדרים','נקי, מיטות נוחות, עמדת מים חינם','אוטובוסי התיירות עוצרים בפתח'],
+ cons:['הסיטי שקטה מאוד בערבים','ארוחת בוקר יקרה, כ-£22 לאדם'],
+ tube:'City Thameslink כ-3 דק׳, St Paul’s (Central) כ-5 דק׳',slug:'clubquarters-london-st-pauls',tad:'g186338-d239656-Reviews-Club_Quarters_Hotel_St_Paul_s_London'},
+{id:7,name:'Park Plaza County Hall',area:'סאות׳בנק, ליד עין לונדון',addr:'1 Addington St, SE1 7RY',ll:[51.501281,-0.116187],price:1661,room:'2× Superior Twin',note:'שתי מיטות נפרדות',bk:8.5,bkn:12612,ta:4.6,tan:'1,960',s:[9.5,8.7,8.9,8.1],
+ pros:['4.6 ב-Tripadvisor על כמעט 2,000 ביקורות','כמה דקות לעין לונדון, וגשר וסטמינסטר לביג בן','נוף לעין לונדון מחלק מהחדרים','ארוחת בוקר טובה'],
+ cons:['מלון גדול ועמוס','החדר שהוצע הוא Twin; חדר זוגי עשוי לעלות יותר'],
+ tube:'Waterloo כ-6 דק׳, Westminster כ-10 דק׳',slug:'park-plaza-county-hall',tad:'g186338-d672863-Reviews-Park_Plaza_County_Hall_London'},
+{id:8,name:'Malmaison London',area:'קלרקנוול, כיכר צ׳רטרהאוס',addr:'18-21 Charterhouse Sq, EC1M 6AH',ll:[51.520942,-0.100327],price:1441,room:'2× Standard Double',bk:8.5,bkn:1295,ta:4.3,tan:'2,600',s:[9.3,9.1,8.9,8.1],
+ pros:['מלון בוטיק מעוצב בכיכר ירוקה ושקטה','חדרים מרווחים ונוחים','מסעדות וברים של סמית׳פילד וקלרקנוול מסביב','ליד Farringdon, עם קו Elizabeth ישירות להית׳רו'],
+ cons:['הכי רחוק מהווסט אנד, כרבע שעה ברכבת לקובנט גארדן','ציון תמורה למחיר נמוך יחסית'],
+ tube:'Barbican כ-3 דק׳, Farringdon (Elizabeth line) כ-6 דק׳',slug:'malmaison-london',tad:'g186338-d288904-Reviews-Malmaison_London'},
+{id:9,name:'The Z Hotel Leicester Square',area:'ווסט אנד, לסטר סקוור',addr:'3-5 Charing Cross Rd, WC2H 0HA',ll:[51.509722,-0.128606],price:1211,room:'2× Queen Room',bk:8.4,bkn:2131,ta:4.5,tan:'45',s:[9.8,8.8,9.3,8.4],
+ pros:['הכי דומה ל-Zedwell: חדרים קומפקטיים, אבל ציון גבוה בהרבה','ציון המיקום הגבוה ברשימה: תיאטראות, צ׳יינה טאון וקובנט גארדן ברגל','אורחים מציינים שתייה וחטיפים חינם','קו Piccadilly ישירות להית׳רו'],
+ cons:['חדרים קטנים מאוד','מרכז רועש; מלון חדש עם מעט ביקורות ב-Tripadvisor'],
+ tube:'Leicester Square (Northern, Piccadilly) כ-2 דק׳',slug:'the-z-leicester-square',tad:'g186338-d33324920-Reviews-The_Z_Hotel_Leicester_Square'},
+{id:10,name:'The Z Hotel Strand',area:'הסטרנד, בין קובנט גארדן לטרפלגר',addr:'415 Strand, WC2R 0JT',ll:[51.510011,-0.122961],price:1162,room:'2× Queen Room',bk:8.3,bkn:7488,ta:4.5,tan:'250',s:[9.7,8.6,9.2,8.2],
+ pros:['הזול ברשימה','כמה דקות לקובנט גארדן ולכיכר טרפלגר','צוות שמקבל שבחים','אפשר לשדרג לחדר Club עם הכל כלול'],
+ cons:['חדרים קטנים מאוד','כמה תלונות על רעש'],
+ tube:'Charing Cross ו-Embankment כ-4 דק׳, Covent Garden כ-6 דק׳',slug:'z-strand',tad:'g186338-d23280365-Reviews-The_Z_Hotel_Strand'}
+];
+const PICKS=[[1,'הכי מדורג','London Bridge Hotel','ציון 9.1 · $1,531'],[5,'הכי משתלם','citizenM Bankside','ציון 8.6 · $1,198'],[9,'הכי דומה ל-Zedwell','Z Hotel Leicester Square','מיקום 9.8 · $1,211']];
+const ZED=[51.51046,-0.13364];
+const TH=[[51.4826,-0.1600],[51.4846,-0.1497],[51.4840,-0.1440],[51.4855,-0.1350],[51.4878,-0.1272],[51.4915,-0.1245],[51.4944,-0.1233],[51.4980,-0.1226],[51.5008,-0.1220],[51.5040,-0.1210],[51.5065,-0.1197],[51.5080,-0.1180],[51.5087,-0.1163],[51.5098,-0.1130],[51.5102,-0.1085],[51.5098,-0.1042],[51.5095,-0.0990],[51.5085,-0.0940],[51.5079,-0.0877],[51.5068,-0.0810],[51.5055,-0.0754],[51.5040,-0.0700],[51.5045,-0.0620],[51.5060,-0.0560]];
+const BR=[1,4,6,8,10,12,15,16,17,18,20];
+const PARKS=[
+ [[51.5131,-0.1720],[51.5131,-0.1589],[51.5027,-0.1527],[51.5022,-0.1720]],
+ [[51.5030,-0.1505],[51.5075,-0.1418],[51.5050,-0.1405],[51.5020,-0.1420]],
+ [[51.5022,-0.1400],[51.5040,-0.1360],[51.5058,-0.1310],[51.5050,-0.1285],[51.5025,-0.1290],[51.5008,-0.1310],[51.5004,-0.1395]],
+ [[51.5225,-0.1270],[51.5228,-0.1250],[51.5210,-0.1245],[51.5207,-0.1265]],
+ [[51.5168,-0.1185],[51.5170,-0.1160],[51.5155,-0.1158],[51.5152,-0.1183]]
+];
+const ROADS=[
+ [4,[[51.5131,-0.1589],[51.5148,-0.1500],[51.5152,-0.1419],[51.5163,-0.1305]]],
+ [3,[[51.5152,-0.1419],[51.5120,-0.1395],[51.5101,-0.1340]]],
+ [3,[[51.5101,-0.1340],[51.5072,-0.1415],[51.5030,-0.1510]]],
+ [3,[[51.5080,-0.1278],[51.5120,-0.1295],[51.5163,-0.1305]]],
+ [4,[[51.5078,-0.1270],[51.5100,-0.1220],[51.5118,-0.1160],[51.5132,-0.1110],[51.5140,-0.1050],[51.5139,-0.1000],[51.5137,-0.0975]]],
+ [3,[[51.5077,-0.1277],[51.5040,-0.1265],[51.5009,-0.1260]]],
+ [3,[[51.5067,-0.1283],[51.5040,-0.1350],[51.5018,-0.1405]]],
+ [3,[[51.4965,-0.1430],[51.4980,-0.1350],[51.4995,-0.1290]]],
+ [3,[[51.4965,-0.1430],[51.4930,-0.1370],[51.4891,-0.1288]]],
+ [3,[[51.5068,-0.1155],[51.5030,-0.1120],[51.4990,-0.1060],[51.4955,-0.1005]]],
+ [3,[[51.5008,-0.1198],[51.5000,-0.1130],[51.4985,-0.1045]]],
+ [3,[[51.5080,-0.1040],[51.5030,-0.1035],[51.4985,-0.1045]]],
+ [2,[[51.5060,-0.1045],[51.5055,-0.0960],[51.5050,-0.0910]]],
+ [3,[[51.5066,-0.0874],[51.5030,-0.0905],[51.4975,-0.0950]]],
+ [3,[[51.5125,-0.1175],[51.5170,-0.1200],[51.5230,-0.1225]]],
+ [3,[[51.5163,-0.1305],[51.5175,-0.1200],[51.5178,-0.1100],[51.5172,-0.1060]]],
+ [3,[[51.5139,-0.1045],[51.5200,-0.1065],[51.5260,-0.1095]]],
+ [3,[[51.5163,-0.1305],[51.5215,-0.1350],[51.5260,-0.1390]]],
+ [2,[[51.5145,-0.0975],[51.5200,-0.0970],[51.5250,-0.0965]]],
+ [3,[[51.5137,-0.0975],[51.5113,-0.0900],[51.5105,-0.0850],[51.5095,-0.0780]]],
+ [2,[[51.5093,-0.0880],[51.5135,-0.0880],[51.5180,-0.0870]]],
+ [3,[[51.5131,-0.1589],[51.5030,-0.1515]]],
+ [2,[[51.5010,-0.1420],[51.4960,-0.1445]]]
+];
+const LM=[['ארמון בקינגהאם',51.5014,-0.1419,'b',1],['ביג בן',51.5007,-0.1246,'l'],['טרפלגר',51.5080,-0.1281,'b',1],['קובנט גארדן',51.5117,-0.1229,'t'],['אוקספורד סירקס',51.5152,-0.1419,'t',1],['המוזיאון הבריטי',51.5194,-0.1270,'t'],['סנט פול',51.5138,-0.0984,'r'],['טייט מודרן',51.5076,-0.0994,'r',1],['טאואר ברידג׳',51.5055,-0.0754,'b']];
+const AREAS=[['סוהו',51.5138,-0.1330],['הסיטי',51.5165,-0.0880],['סאות׳וורק',51.5003,-0.0960],['וסטמינסטר',51.4975,-0.1330],['סאות׳בנק',51.5045,-0.1125]];
+const PL=[['גרין פארק',51.5045,-0.1440],['סנט ג׳יימס פארק',51.5030,-0.1340]];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const dist=(a,b)=>Math.hypot((a[1]-b[1])*KX,(a[0]-b[0])*KY);
+for(const h of D){h.d=dist(h.ll,CG);h.walk=Math.max(2,Math.round(h.d*1.3/80))}
+const Q='checkin=2027-01-03&checkout=2027-01-07&group_adults=4&no_rooms=2&group_children=0';
+const bk=h=>'https://www.booking.com/hotel/gb/'+h.slug+'.html?'+Q;
+const ta=h=>'https://www.tripadvisor.com/Hotel_Review-'+h.tad+'-London_England.html';
+const gm=h=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.name+', '+h.addr+', London');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const list=document.getElementById('list'), mapEl=document.getElementById('map'), box=document.getElementById('mapbox'), tag=document.getElementById('tag'), sc=document.getElementById('sc'), scb=document.getElementById('scbox');
+let order='score', active=0, P=null;
+
+document.getElementById('picks').innerHTML=PICKS.map(([id,k,v,x])=>`<button type="button" class="pick" data-id="${id}"><span class="n">${id}</span><span class="k">${esc(k)}</span><b><bdi>${esc(v)}</bdi></b><span class="x">${esc(x)}</span></button>`).join('');
+
+const card=h=>{
+ const over=h.price-BUDGET;
+ return `<article class="card${h.id===active?' on':''}" id="h${h.id}" data-id="${h.id}">
+ <div class="ch"><span class="n">${h.id}</span><div><h3><bdi>${esc(h.name)}</bdi></h3><p class="area">${esc(h.area)} · <bdi>${esc(h.addr)}</bdi></p></div>
+ <div class="price"><b>${fmt(h.price)}</b><small>לשני החדרים · ${fmt(h.price/2)} לזוג</small><small class="flag${over>0?'':' ok'}">${over>0?'כ-'+fmt(over)+' מעל התקציב':'בתוך התקציב'}</small></div></div>
+ <p class="room"><bdi dir="ltr">${esc(h.room)}</bdi> · כ-${fmt(h.price/8)} ללילה לחדר${h.note?' · '+esc(h.note):''}</p>
+ <div class="scores"><span class="sc"><span class="nm">Booking</span><b>${h.bk.toFixed(1)}</b><span>${h.bkn.toLocaleString('en-US')} ביקורות</span></span><span class="sc"><span class="nm">Tripadvisor</span><b>${h.ta.toFixed(1)}</b><span>מתוך 5 · כ-${esc(h.tan)} ביקורות</span></span></div>
+ <div class="subs">${SUBL.map((l,i)=>`<div class="sb"><span>${l}</span><i style="--w:${Math.max(4,(h.s[i]-7)/3*100).toFixed(0)}%"></i><span class="v">${h.s[i].toFixed(1)}</span></div>`).join('')}</div>
+ <div class="pc"><div class="pro"><h4>למה כן</h4><ul>${h.pros.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div class="con"><h4>שימו לב</h4><ul>${h.cons.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>
+ <p class="meta">${esc(h.tube)}. כ-${h.walk} דק׳ הליכה לקובנט גארדן.</p>
+ <p class="links"><a class="pri" href="${esc(bk(h))}" target="_blank" rel="noopener">ל-Booking עם התאריכים</a><a href="${esc(ta(h))}" target="_blank" rel="noopener">ביקורות ב-Tripadvisor</a><a href="${esc(gm(h))}" target="_blank" rel="noopener">Google Maps</a></p>
+ </article>`;
+};
+function render(){
+ const by={score:(a,b)=>a.id-b.id,price:(a,b)=>a.price-b.price,walk:(a,b)=>a.d-b.d}[order];
+ list.innerHTML=[...D].sort(by).map(card).join('');
+}
+
+const pts=a=>a.map(([la,lo])=>P(la,lo));
+const f1=n=>n.toFixed(1);
+const poly=a=>'M'+pts(a).map(p=>f1(p[0])+','+f1(p[1])).join('L')+'Z';
+const line=a=>'M'+pts(a).map(p=>f1(p[0])+','+f1(p[1])).join('L');
+function smooth(p){
+ let d='M'+f1(p[0][0])+','+f1(p[0][1]);
+ for(let i=0;i<p.length-1;i++){
+  const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+  d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+','+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+','+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+','+f1(p2[1]);
+ }
+ return d;
+}
+const txt=(cls,x,y,t,anchor)=>`<text class="${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor||'middle'}">${esc(t)}</text>`;
+function lbl(cls,x,y,t,a,W){
+ const w=t.length*7.9;
+ if(a==='middle')x=Math.min(Math.max(x,w/2+8),W-w/2-8);
+ else if(a==='end'&&x-w<6)x=w+6;
+ else if(a==='start'&&x+w>W-6)x=W-6-w;
+ return txt(cls,x,y,t,a);
+}
+function drawMap(){
+ const W=box.clientWidth,H=box.clientHeight;
+ if(!W||!H)return;
+ const lo0=-0.1450,lo1=-0.0735,la0=51.4942,la1=51.5222,pad=W<520?22:36;
+ const s=Math.min((W-2*pad)/((lo1-lo0)*KX),(H-2*pad)/((la1-la0)*KY));
+ const cx=(lo0+lo1)/2,cy=(la0+la1)/2;
+ P=(la,lo)=>[W/2+(lo-cx)*KX*s,H/2-(la-cy)*KY*s];
+ const rw=Math.max(12,230*s), r=W<520?11:13;
+ let o=`<rect class="m-land" width="${W}" height="${H}"/>`;
+ o+=PARKS.map(p=>`<path class="m-park" d="${poly(p)}"/>`).join('');
+ o+=ROADS.map(([w,a])=>`<path class="m-road" stroke-width="${W<520?w-1:w}" d="${line(a)}"/>`).join('');
+ const tp=pts(TH);
+ o+=`<path class="m-river" stroke-width="${f1(rw)}" d="${smooth(tp)}"/>`;
+ o+=BR.map(i=>{const a=tp[i-1],c=tp[i],b=tp[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*rw*.72,ny=dx/L*rw*.72;return `<line class="m-br" stroke-width="3" x1="${f1(c[0]-nx)}" y1="${f1(c[1]-ny)}" x2="${f1(c[0]+nx)}" y2="${f1(c[1]+ny)}"/>`}).join('');
+ const wide=W>=520;
+ if(wide)o+=PL.map(([t,la,lo])=>{const[x,y]=P(la,lo);return lbl('t-park',x,y,t,'middle',W)}).join('');
+ if(wide)o+=AREAS.map(([t,la,lo])=>{const[x,y]=P(la,lo);return lbl('t-area',x,y,t,'middle',W)}).join('');
+ {const[x,y]=P(51.5101,-0.1108);o+=txt('t-riv',x,y+4,'התמזה')}
+ o+=LM.filter(l=>wide||!l[4]).map(([t,la,lo,a])=>{const[x,y]=P(la,lo);const pos={t:[x,y-8,'middle'],b:[x,y+17,'middle'],l:[x-8,y+4,'end'],r:[x+8,y+4,'start']}[a];return `<circle class="m-lm" cx="${f1(x)}" cy="${f1(y)}" r="3.5"/>`+lbl('t-lm',pos[0],pos[1],t,pos[2],W)}).join('');
+ {const[x,y]=P(ZED[0],ZED[1]);o+=`<rect class="zed" x="${f1(x-6)}" y="${f1(y-6)}" width="12" height="12" transform="rotate(45 ${f1(x)} ${f1(y)})"/>`+txt('t-zed',x-13,y+4,'Zedwell','end')}
+ const L500=500*s,sx=W-16,sy=H-16;
+ o+=`<line class="sbar" x1="${f1(sx-L500)}" y1="${sy}" x2="${sx}" y2="${sy}"/><line class="sbar" x1="${f1(sx-L500)}" y1="${sy-5}" x2="${f1(sx-L500)}" y2="${sy+1}"/><line class="sbar" x1="${sx}" y1="${sy-5}" x2="${sx}" y2="${sy+1}"/>`+txt('t-sbar',sx-L500/2,sy-8,'500 מטר');
+ o+=[...D].sort((a,b)=>(a.id===active)-(b.id===active)).map(h=>{const[x,y]=P(h.ll[0],h.ll[1]);const rr=h.id===active?r+4:r;return `<g class="pin${h.id===active?' on':''}" data-id="${h.id}" tabindex="0" role="button" aria-label="${h.id}. ${esc(h.name)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${rr}"/><text x="${f1(x)}" y="${f1(y)}">${h.id}</text></g>`}).join('');
+ mapEl.innerHTML=o;
+ mapEl.classList.toggle('dim',!!active);
+ placeTag();
+}
+function placeTag(){
+ const h=D.find(x=>x.id===active);
+ if(!h||!P){tag.hidden=true;return}
+ const[x,y]=P(h.ll[0],h.ll[1]);
+ tag.textContent=h.name;tag.hidden=false;
+ tag.style.left=Math.min(Math.max(x,90),box.clientWidth-90)+'px';tag.style.top=y+'px';
+ tag.classList.toggle('below',y<56);
+}
+function drawSc(){
+ const W=scb.clientWidth,H=scb.clientHeight;
+ if(!W||!H)return;
+ const m={l:40,r:28,t:14,b:30},x0=1100,x1=1700,y0=8.2,y1=9.2;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+ let o=`<rect class="s-band" x="${f1(X(x0))}" y="${m.t}" width="${f1(X(BUDGET)-X(x0))}" height="${H-m.t-m.b}"/>`;
+ o+=[8.4,8.6,8.8,9.0,9.2].map(v=>`<line class="s-grid" x1="${m.l}" x2="${W-m.r}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/>`+txt('s-ax',m.l-6,Y(v)+4,v.toFixed(1),'end')).join('');
+ const step=W<520?200:100;
+ for(let v=x0;v<=x1;v+=step)o+=txt('s-ax',X(v),H-m.b+19,'$'+v.toLocaleString('en-US'));
+ o+=txt('s-ax',X(x1)-2,m.t+14,'מעל','end');
+ const placed=[];
+ const pp=[...D].sort((a,b)=>a.price-b.price||b.bk-a.bk).map(h=>{let x=X(h.price);const y=Y(h.bk);while(placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<21))x+=7;placed.push([x,y]);return [h,x,y]});
+ o+=pp.sort((a,b)=>(a[0].id===active)-(b[0].id===active)).map(([h,x,y])=>`<g class="s-pt${h.id===active?' on':''}" data-id="${h.id}"><circle cx="${f1(x)}" cy="${f1(y)}" r="10.5"/><text x="${f1(x)}" y="${f1(y)}">${h.id}</text></g>`).join('');
+ sc.innerHTML=o;
+}
+function setActive(id,scroll){
+ active=id;
+ for(const c of list.querySelectorAll('.card'))c.classList.toggle('on',+c.dataset.id===id);
+ drawMap();drawSc();
+ if(scroll){const c=document.getElementById('h'+id);if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+}
+list.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(c&&+c.dataset.id!==active)setActive(+c.dataset.id,false)});
+list.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(c&&+c.dataset.id!==active)setActive(+c.dataset.id,false)});
+const pick=e=>{const g=e.target.closest('[data-id]');if(g)setActive(+g.dataset.id,true)};
+mapEl.addEventListener('click',pick);
+sc.addEventListener('click',pick);
+document.getElementById('picks').addEventListener('click',pick);
+mapEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+for(const b of document.querySelectorAll('.tools button'))b.addEventListener('click',()=>{order=b.dataset.o;for(const x of document.querySelectorAll('.tools button'))x.setAttribute('aria-pressed',String(x===b));render()});
+render();
+const ro=new ResizeObserver(()=>{drawMap();drawSc()});
+ro.observe(box);ro.observe(scb);
+}
+</script>
+</body>
+</html>
